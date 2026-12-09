@@ -94,6 +94,19 @@ a:focus-visible {
     text-underline-offset: 0.25em;
 }
 
+.site-date {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 1.5%;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #9fb8ad;
+    color: #17211c;
+    font-family: "Inter", sans-serif;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+    text-align: right;
+}
+
 .navigation__identity,
 .navigation__links {
     display: flex;
