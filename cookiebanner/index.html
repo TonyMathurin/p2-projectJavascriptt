@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookiebanner Opdracht</title>
+  <link rel="stylesheet" href="style.css" >
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- Rest van je pagina-inhoud -->
+  <main>
+    <h1>Welkom op mijn website</h1>
+    <p>Dit is een voorbeeldpagina met een interactieve cookiebanner onderaan.</p>
+  </main>
+
+  <!-- Cookiebanner -->
+  <div id="cookie-banner">
+    <p id="cookie-text">Deze website gebruikt cookies. Ga je hiermee akkoord?</p>
+    <button id="accept-button" type="button" onclick="acceptCookies()">Accepteren</button>
+    <button id="refuse-button" type="button" onclick="refuseCookies()">Weigeren</button>
+    <button id="refuse-again-button" type="button" onclick="refuseAgain()">Echt niet</button>
+  </div>
+  <button id="copy-email-button" type="button" onclick="copyEmail()">Kopieer mijn e-mail</button>
+
+  
+</body>
+</html>
