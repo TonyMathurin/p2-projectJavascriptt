@@ -346,6 +346,145 @@ a:focus-visible {
     margin: 0;
 }
 
+.wrapped {
+    display: grid;
+    place-items: center;
+    padding: 5rem 1.5rem;
+    background: rgba(230, 232, 230, 0.92);
+}
+
+.wrapped__panel {
+    width: min(100%, 58rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, #28145f 0%, #6625d2 58%, #d9237a 100%);
+    color: #fff;
+    box-shadow: 0 1.25rem 3rem rgba(19, 16, 43, 0.25);
+}
+
+.wrapped__eyebrow {
+    margin: 0 0 0.25rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.wrapped__panel h2 {
+    margin: 0 0 1rem;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 900;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+.wrapped-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.wrapped-card {
+    display: flex;
+    min-height: 8rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.wrapped-card:hover,
+.wrapped-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: #fff;
+}
+
+.wrapped-card:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.wrapped-card__question {
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.wrapped-card__hint {
+    color: rgba(255, 255, 255, 0.75);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+}
+
+.wrapped-card__answer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.wrapped-card__answer[hidden] {
+    display: none;
+}
+
+.wrapped-card__number {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+}
+
+.wrapped-card__unit {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.wrapped-card.is-revealed {
+    border-style: solid;
+    border-color: transparent;
+}
+
+.wrapped-card--days.is-revealed {
+    background: #d7fa9a;
+    color: #17412b;
+}
+
+.wrapped-card--gaming.is-revealed {
+    background: #f8cce8;
+    color: #761c44;
+}
+
+.wrapped-card--tiktok.is-revealed {
+    background: #bfccff;
+    color: #182159;
+}
+
+.wrapped-card--bus.is-revealed {
+    background: #ffe68d;
+    color: #77430a;
+}
+
+.wrapped__end-message {
+    margin: 1rem 0 0;
+    font-weight: 700;
+    text-align: center;
+}
+
+.wrapped__end-message[hidden] {
+    display: none;
+}
+
 .contact-bar {
     position: absolute;
     right: 7.5%;
@@ -859,6 +998,11 @@ a.contact-card:hover {
         padding: 7rem 1rem 1.5rem;
     }
 
+    .wrapped {
+        min-height: auto;
+        padding: 7rem 1rem 2rem;
+    }
+
     .about__story,
     .about__game,
     .about__family,
@@ -1027,6 +1171,7 @@ body.theme-dark footer {
 }
 
 body.theme-dark .about,
+body.theme-dark .wrapped,
 body.theme-dark .projects,
 body.theme-dark .interview,
 body.theme-dark .contact-page,
@@ -1072,6 +1217,7 @@ body.theme-disco .navigation,
 body.theme-disco .site-date,
 body.theme-disco .introduction,
 body.theme-disco .about,
+body.theme-disco .wrapped,
 body.theme-disco .projects,
 body.theme-disco .interview,
 body.theme-disco .contact-page,

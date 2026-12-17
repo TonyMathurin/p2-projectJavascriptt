@@ -77,6 +77,30 @@ function initializePortfolio() {
         });
     }
 
+    const wrappedCards = Array.from(document.querySelectorAll(".wrapped-card"));
+    const wrappedEndMessage = document.getElementById("wrapped-end-message");
+
+    wrappedCards.forEach((card) => {
+        card.addEventListener("click", () => {
+            if (card.classList.contains("is-revealed")) return;
+
+            const question = card.querySelector(".wrapped-card__question");
+            const hint = card.querySelector(".wrapped-card__hint");
+            const answer = card.querySelector(".wrapped-card__answer");
+            if (!question || !hint || !answer) return;
+
+            card.classList.add("is-revealed");
+            card.setAttribute("aria-pressed", "true");
+            question.hidden = true;
+            hint.hidden = true;
+            answer.hidden = false;
+
+            if (wrappedEndMessage && wrappedCards.every((wrappedCard) => wrappedCard.classList.contains("is-revealed"))) {
+                wrappedEndMessage.hidden = false;
+            }
+        });
+    });
+
     const themeToggle = document.getElementById("theme-toggle");
     const clickCounter = document.getElementById("click-counter");
     const themeMessage = document.getElementById("theme-message");
