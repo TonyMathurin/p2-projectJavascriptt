@@ -10,18 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Belanosima&family=Fuzzy+Bubbles:wght@400;700&family=Ga+Maamli&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Main.css">
-    <a href="./opdracht-5-greeting/index.html">Opdracht 5: Greeting</a>
-    <a href="./opdracht-6-light-dark/index.html">Opdracht 6: Light/Dark Mode</a>
-    <a href="./opdracht-7-menu/index.html">Opdracht 7: Menu</a>
-    <a href="./cookiebanner/index.html">Cookie Banner</a>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <script src="script.js"></script>
-
-    <div id="cookie-banner">
-        <p id="cookie-text"></p>
-    </div>
-
     <video class="site-background" autoplay muted loop playsinline preload="auto" poster="pic1.jpg" aria-hidden="true" tabindex="-1">
         <source src="7141985-hd_1920_1080_30fps.mp4" type="video/mp4">
     </video>
@@ -30,11 +21,15 @@
         <nav class="navigation" aria-label="Main navigation">
             <div class="navigation__identity">
                 <a href="#home">hello i am Tony</a>
+                <button class="navigation__toggle" id="navigation-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="navigation-links">
+                    <span aria-hidden="true">☰</span>
+                </button>
             </div>
-            <div class="navigation__links">
+            <div class="navigation__links" id="navigation-links">
                 <a href="#about">Over Myzelf</a>
                 <a href="#interview">Interview</a>
                 <a href="#projects">Toekomst Projecten</a>
+                <a href="#assignments">Opdrachten</a>
                 <a href="#contact">Contact</a>
             </div>
         </nav>
@@ -55,7 +50,14 @@
             </section>
 
             <div class="introduction">
+                <p class="introduction__greeting" id="greeting-message"></p>
+                <p class="introduction__school-message" id="school-message"></p>
                 <p>Hallo, ik ben Tony en ik ben 18 jaar oud. Ik studeer ICT aan het Rotterdam Techniek College. Op deze website stel ik mezelf voor en vertel ik over mijn opleiding. Je leest wat ik leer over programmeren, bekijkt mijn projecten en ziet hoe ik mij stap voor stap ontwikkel tot software developer.</p>
+                <div class="introduction__controls">
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+                    <span id="click-counter">Theme clicks: 0</span>
+                </div>
+                <p class="introduction__theme-message" id="theme-message" aria-live="polite"></p>
             </div>
         </section>
 
@@ -130,6 +132,16 @@
             </div>
         </section>
 
+        <section class="assignments page-section" id="assignments" aria-labelledby="assignments-title">
+            <h2 id="assignments-title">Mijn opdrachten</h2>
+            <ul class="assignments__links">
+                <li><a href="./opdracht-5-greeting/index.html">Opdracht 5: Greeting</a></li>
+                <li><a href="./opdracht-6-light-dark/index.html">Opdracht 6: Light/Dark Mode</a></li>
+                <li><a href="./opdracht-7-menu/index.html">Opdracht 7: Menu</a></li>
+                <li><a href="./cookiebanner/index.html">Cookie Banner</a></li>
+            </ul>
+        </section>
+
         <section class="contact-page page-section" id="contact" aria-labelledby="contact-title">
             <div class="contact-page__content">
                 <h2 id="contact-title">Get in touch</h2>
@@ -157,9 +169,21 @@
                         <span class="contact-card__value">Mitya</span>
                     </div>
                 </address>
+                <div class="contact-copy">
+                    <button class="theme-toggle" id="copy-email-button" type="button">Kopieer mijn e-mail</button>
+                    <p id="copy-email-status" aria-live="polite"></p>
+                </div>
             </div>
         </section>
     </main>
+    <aside id="cookie-banner" aria-labelledby="cookie-text">
+        <p id="cookie-text">Deze website gebruikt cookies. Ga je hiermee akkoord?</p>
+        <div class="cookie-banner__actions">
+            <button id="accept-button" type="button">Accepteren</button>
+            <button id="refuse-button" type="button">Weigeren</button>
+            <button id="refuse-again-button" type="button" hidden>Echt niet</button>
+        </div>
+    </aside>
     <footer>
         <p id="footer-text"></p>
     </footer>

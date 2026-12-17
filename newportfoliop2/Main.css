@@ -118,9 +118,31 @@ a:focus-visible {
     gap: 1.7vw;
 }
 
+.navigation__toggle {
+    display: none;
+}
+
 .navigation__links {
     gap: 2.15vw;
     margin-left: auto;
+}
+
+.navigation__toggle,
+.theme-toggle {
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    background: rgba(255, 255, 255, 0.35);
+    color: inherit;
+    cursor: pointer;
+    font: 500 0.9rem "Inter", sans-serif;
+}
+
+.navigation__toggle:focus-visible,
+.theme-toggle:focus-visible,
+.cookie-banner__actions button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
 }
 
 .site-background {
@@ -220,17 +242,42 @@ a:focus-visible {
     left: 6.5%;
     width: 34.75%;
     min-height: 17.04%;
-    padding: 2.4vw;
+    padding: 1.5rem;
     border-radius: 12px;
     background: #9fb8ad;
     color: #3f403f;
     font-size: clamp(0.875rem, 1.46vw, 1.75rem);
     font-weight: 700;
-    line-height: 0.97;
+    line-height: 1.12;
 }
 
 .introduction p {
     margin: 0;
+}
+
+.introduction__greeting {
+    margin-bottom: 0.4rem !important;
+    font-size: 1.15em;
+}
+
+.introduction__school-message,
+.introduction__theme-message {
+    margin-top: 0.5rem !important;
+    font-size: 0.82em;
+}
+
+.introduction__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.75em;
+}
+
+.introduction__theme-message:empty {
+    display: none;
 }
 
 .about {
@@ -381,6 +428,16 @@ a:focus-visible {
     font-size: clamp(1rem, 1.6vw, 1.5rem);
 }
 
+.contact-copy {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.contact-copy p {
+    min-height: 1.5em;
+    margin: 0.5rem 0 0;
+}
+
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -453,6 +510,96 @@ a.contact-card:hover {
     font-weight: 400;
     line-height: 1;
     text-align: center;
+}
+
+.assignments {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 7rem 1.5rem 2rem;
+    background: rgba(230, 232, 230, 0.9);
+}
+
+.assignments h2 {
+    margin: 0;
+    font-family: "Ga Maamli", cursive;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+}
+
+.assignments__links {
+    display: grid;
+    width: min(100%, 48rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.assignments__links a {
+    display: block;
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: #9fb8ad;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.assignments__links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+#cookie-banner {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #222;
+    color: #fff;
+    font-family: "Inter", sans-serif;
+    box-shadow: 0 -0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+#cookie-banner[hidden],
+#refuse-again-button[hidden] {
+    display: none;
+}
+
+#cookie-text {
+    margin: 0;
+}
+
+.cookie-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.cookie-banner__actions button {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #fff;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.cookie-banner__actions button:hover {
+    background: #fff;
+    color: #222;
 }
 
 .project-tile {
@@ -597,20 +744,43 @@ a.contact-card:hover {
         height: auto;
         flex-direction: column;
         justify-content: center;
-        gap: 0.75rem 1.25rem;
+        align-items: stretch;
+        gap: 0.5rem;
         padding: 0.75rem;
     }
 
-    .navigation__identity,
-    .navigation__links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.5rem 1rem;
+    .navigation__identity {
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .navigation__toggle {
+        display: inline-grid;
+        width: 2.75rem;
+        height: 2.5rem;
+        place-items: center;
+        padding: 0;
+        font-size: 1.25rem;
     }
 
     .navigation__links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
         position: static;
+        width: 100%;
+        margin: 0;
         transform: none;
+    }
+
+    .navigation__links.is-open {
+        display: flex;
+    }
+
+    .navigation__links a {
+        padding: 0.55rem;
+        text-align: center;
     }
 }
 
@@ -629,19 +799,15 @@ a.contact-card:hover {
         width: calc(100% - 1rem);
         min-height: 4.25rem;
         height: auto;
-        justify-content: center;
-        gap: 0.75rem 1.25rem;
+        justify-content: flex-start;
         margin: 0.5rem;
         padding: 0.75rem;
         border-radius: 1rem;
         font-size: clamp(0.95rem, 3.8vw, 1.2rem);
     }
 
-    .navigation__identity,
-    .navigation__links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.5rem 1rem;
+    .navigation__identity {
+        width: 100%;
     }
 
     .home {
@@ -747,6 +913,10 @@ a.contact-card:hover {
         margin: 0.75rem auto 1.5rem;
     }
 
+    .contact-copy {
+        margin-top: 1rem;
+    }
+
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 0.75rem;
@@ -769,6 +939,11 @@ a.contact-card:hover {
     .projects h2 {
         position: static;
         font-size: 2rem;
+    }
+
+    .assignments {
+        min-height: auto;
+        padding: 7rem 1rem 2rem;
     }
 
     .project-tile {
@@ -833,3 +1008,95 @@ a.contact-card:hover {
         scroll-behavior: auto;
     }
 }
+
+body.theme-dark {
+    background: #141817;
+    color: #f0f3f1;
+}
+
+body.theme-dark .site-background {
+    filter: brightness(0.35);
+}
+
+body.theme-dark .navigation,
+body.theme-dark .site-date,
+body.theme-dark .introduction,
+body.theme-dark footer {
+    background: #27352e;
+    color: #f0f3f1;
+}
+
+body.theme-dark .about,
+body.theme-dark .projects,
+body.theme-dark .interview,
+body.theme-dark .contact-page,
+body.theme-dark .assignments {
+    background: rgba(18, 23, 20, 0.92);
+    color: #f0f3f1;
+}
+
+body.theme-dark .about__story blockquote,
+body.theme-dark .interview__footer {
+    color: #f0f3f1;
+}
+
+body.theme-dark .interview__portrait,
+body.theme-dark .interview__rows {
+    background: rgba(30, 40, 35, 0.9);
+}
+
+body.theme-dark .interview__row {
+    background: rgba(159, 184, 173, 0.14);
+}
+
+body.theme-dark .contact-card,
+body.theme-dark .assignments__links a {
+    background: #34483e;
+    color: #f0f3f1;
+}
+
+body.theme-dark .theme-toggle,
+body.theme-dark .navigation__toggle {
+    background: #34483e;
+}
+
+body.theme-disco {
+    color: #00ffff;
+}
+
+body.theme-disco .site-background {
+    filter: hue-rotate(110deg) saturate(2);
+}
+
+body.theme-disco .navigation,
+body.theme-disco .site-date,
+body.theme-disco .introduction,
+body.theme-disco .about,
+body.theme-disco .projects,
+body.theme-disco .interview,
+body.theme-disco .contact-page,
+body.theme-disco .assignments,
+body.theme-disco footer {
+    background: rgba(255, 0, 255, 0.9);
+    color: #00ffff;
+}
+
+body.theme-disco .profile__name {
+    color: #ffff00;
+}
+
+body.theme-disco .theme-toggle {
+    background: #00ff00;
+    color: #000;
+}
+
+@media (max-width: 600px) {
+    #cookie-banner {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 0.85rem;
+    }
+
+    .cookie-banner__actions {
+        justify-content: flex-end;
+    }
