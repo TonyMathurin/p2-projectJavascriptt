@@ -1,0 +1,48 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background-color: #1e293b;
+}
+
+#menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+#menu a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+
+#menu-button {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+  #menu-button {
+    display: block;
+  }
+
+  #menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  #menu.open {
+    display: flex;
+  }
+}
